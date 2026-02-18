@@ -1,0 +1,331 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --font-sans: 'Manrope', sans-serif;
+
+  /* Shared transitions */
+  --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background-color: #FAFAFA;
+  color: #121212;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ------------------------------------------------------------------
+   BUTTONS
+   ------------------------------------------------------------------ */
+.ht-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+  /* Smooth rounded corners */
+  font-family: var(--font-sans);
+  font-weight: 600;
+  transition: var(--transition-fast);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  outline: none;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.ht-btn:active,
+.ht-btn.is-active {
+  transform: scale(0.97);
+}
+
+.ht-btn:focus-visible,
+.ht-btn.is-focus {
+  box-shadow: 0 0 0 3px rgba(0, 120, 255, 0.3);
+}
+
+/* --- Sizes --- */
+.ht-btn-sm {
+  padding: 6px 12px;
+  font-size: 13px;
+  height: 32px;
+}
+
+.ht-btn-md {
+  padding: 8px 16px;
+  font-size: 14px;
+  height: 40px;
+}
+
+.ht-btn-lg {
+  padding: 12px 24px;
+  font-size: 16px;
+  height: 48px;
+}
+
+/* --- Variants --- */
+/* Primary */
+.ht-btn-primary {
+  background: #0078FF;
+  color: white;
+  box-shadow: 0 1px 2px rgba(0, 120, 255, 0.3), 0 4px 12px rgba(0, 120, 255, 0.2);
+}
+
+.ht-btn-primary:hover,
+.ht-btn-primary.is-hover {
+  background: #0065DB;
+  box-shadow: 0 2px 4px rgba(0, 120, 255, 0.4), 0 6px 16px rgba(0, 120, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.ht-btn-primary:active,
+.ht-btn-primary.is-active {
+  background: #0052B7;
+  transform: translateY(0) scale(0.97);
+  box-shadow: none;
+}
+
+/* Secondary */
+.ht-btn-secondary {
+  background: white;
+  color: #121212;
+  border: 1px solid #E0E0E0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.dark .ht-btn-secondary {
+  background: #2C2C2C;
+  color: #F5F5F5;
+  border-color: #444;
+}
+
+.ht-btn-secondary:hover,
+.ht-btn-secondary.is-hover {
+  background: #F5F5F5;
+  border-color: #BDBDBD;
+  transform: translateY(-1px);
+}
+
+.dark .ht-btn-secondary:hover,
+.dark .ht-btn-secondary.is-hover {
+  background: #383838;
+}
+
+.ht-btn-secondary:active,
+.ht-btn-secondary.is-active {
+  background: #EEEEEE;
+  transform: translateY(0) scale(0.97);
+}
+
+/* Ghost */
+.ht-btn-ghost {
+  background: transparent;
+  color: #616161;
+}
+
+.dark .ht-btn-ghost {
+  color: #BDBDBD;
+}
+
+.ht-btn-ghost:hover,
+.ht-btn-ghost.is-hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: #121212;
+}
+
+.dark .ht-btn-ghost:hover,
+.dark .ht-btn-ghost.is-hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #FFFFFF;
+}
+
+.ht-btn-ghost:active,
+.ht-btn-ghost.is-active {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* Destructive */
+.ht-btn-destructive {
+  background: #E53935;
+  color: white;
+  box-shadow: 0 1px 2px rgba(229, 57, 53, 0.3);
+}
+
+.ht-btn-destructive:hover,
+.ht-btn-destructive.is-hover {
+  background: #C62828;
+  box-shadow: 0 4px 12px rgba(229, 57, 53, 0.4);
+}
+
+.ht-btn-destructive:active,
+.ht-btn-destructive.is-active {
+  background: #B71C1C;
+}
+
+/* Disabled */
+.ht-btn:disabled,
+.ht-btn.is-disabled {
+  background: #EEEEEE;
+  color: #BDBDBD;
+  border-color: transparent;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.dark .ht-btn:disabled,
+.dark .ht-btn.is-disabled {
+  background: #383838;
+  color: #616161;
+}
+
+/* ------------------------------------------------------------------
+   INPUTS
+   ------------------------------------------------------------------ */
+.ht-input-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.ht-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1.5px solid #E0E0E0;
+  background: white;
+  color: #121212;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  transition: var(--transition-fast);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.dark .ht-input {
+  background: #1E1E1E;
+  border-color: #444;
+  color: white;
+}
+
+.ht-input:hover,
+.ht-input.is-hover {
+  border-color: #BDBDBD;
+}
+
+.dark .ht-input:hover,
+.dark .ht-input.is-hover {
+  border-color: #616161;
+}
+
+.ht-input:focus,
+.ht-input.is-focus {
+  border-color: #0078FF;
+  box-shadow: 0 0 0 3px rgba(0, 120, 255, 0.15);
+}
+
+.dark .ht-input:focus,
+.dark .ht-input.is-focus {
+  box-shadow: 0 0 0 3px rgba(0, 120, 255, 0.25);
+}
+
+.ht-input.is-error {
+  border-color: #E53935;
+}
+
+.ht-input.is-error:focus,
+.ht-input.is-error.is-focus {
+  box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.15);
+}
+
+.ht-input:disabled,
+.ht-input.is-disabled {
+  background: #F5F5F5;
+  color: #BDBDBD;
+  border-color: #EEEEEE;
+  cursor: not-allowed;
+}
+
+.dark .ht-input:disabled,
+.dark .ht-input.is-disabled {
+  background: #2C2C2C;
+  color: #616161;
+  border-color: #383838;
+}
+
+/* ------------------------------------------------------------------
+   CHECKBOX & RADIO & TOGGLE
+   ------------------------------------------------------------------ */
+/* Checkbox */
+.ht-checkbox {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 2px solid #BDBDBD;
+  background: transparent;
+  transition: var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.dark .ht-checkbox {
+  border-color: #616161;
+}
+
+.ht-checkbox.checked,
+.ht-checkbox.indeterminate {
+  background: #0078FF;
+  border-color: #0078FF;
+}
+
+.ht-checkbox:hover:not(.checked):not(.indeterminate) {
+  border-color: #0078FF;
+  background: rgba(0, 120, 255, 0.05);
+}
+
+/* Toggle */
+.ht-toggle {
+  width: 44px;
+  height: 24px;
+  border-radius: 99px;
+  background: #E0E0E0;
+  position: relative;
+  cursor: pointer;
+  transition: var(--transition-normal);
+}
+
+.dark .ht-toggle {
+  background: #444;
+}
+
+.ht-toggle.checked {
+  background: #0078FF;
+}
+
+.ht-toggle-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: var(--transition-bounce);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.ht-toggle.checked .ht-toggle-thumb {
+  transform: translateX(20px);
+}
